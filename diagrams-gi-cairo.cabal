@@ -88,7 +88,7 @@ Library
 Test-Suite golden-tests
   Type:                exitcode-stdio-1.0
   Main-is:             Suite.hs
-  Other-modules:       Opacity, Shear, NegStrut
+  Other-modules:       Opacity, Shear, NegStrut, AttrTest
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,

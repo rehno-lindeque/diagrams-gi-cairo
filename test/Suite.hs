@@ -15,6 +15,7 @@ import Diagrams.Backend.Cairo
 import qualified Opacity
 import qualified Shear
 import qualified NegStrut
+import qualified AttrTest
 
 main :: IO ()
 main = defaultMain tests
@@ -24,6 +25,7 @@ tests = testGroup "Golden Tests"
   [ opacityTest
   , shearTest
   , negStrutTest
+  , attrTest
   ]
 
 -- Test output directory
@@ -61,3 +63,6 @@ shearTest = goldenDiagramTest "Shear" Shear.diagram
 
 negStrutTest :: TestTree
 negStrutTest = goldenDiagramTest "NegStrut" NegStrut.diagram
+
+attrTest :: TestTree
+attrTest = goldenDiagramTest "AttrTest" AttrTest.diagram
