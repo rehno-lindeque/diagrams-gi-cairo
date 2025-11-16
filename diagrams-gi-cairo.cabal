@@ -84,3 +84,19 @@ Library
   if !os(windows)
     cpp-options: -DCMDLINELOOP
     Build-depends:     unix
+
+Test-Suite golden-tests
+  Type:                exitcode-stdio-1.0
+  Main-is:             Suite.hs
+  Other-modules:       Opacity, Shear, NegStrut
+  Hs-source-dirs:      test
+  Build-depends:       base,
+                       diagrams-gi-cairo,
+                       diagrams-lib,
+                       diagrams-core,
+                       tasty,
+                       tasty-golden,
+                       filepath,
+                       directory
+  Default-language:    Haskell2010
+  ghc-options:         -Wall -threaded
