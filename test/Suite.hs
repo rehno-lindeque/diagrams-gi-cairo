@@ -31,6 +31,9 @@ import qualified Beside
 import qualified Reflect
 import qualified FillRule
 import qualified StrutTest
+import qualified PathTest
+import qualified ShowNames
+import qualified Explode
 
 main :: IO ()
 main = defaultMain tests
@@ -56,6 +59,9 @@ tests = testGroup "Golden Tests"
   , reflectTest
   , fillRuleTest
   , strutTestTest
+  , pathTestTest
+  , showNamesTest
+  , explodeTest
   ]
 
 -- Test output directory
@@ -141,3 +147,12 @@ fillRuleTest = goldenDiagramTest "FillRule" FillRule.diagram
 
 strutTestTest :: TestTree
 strutTestTest = goldenDiagramTest "StrutTest" StrutTest.diagram
+
+pathTestTest :: TestTree
+pathTestTest = goldenDiagramTest "PathTest" PathTest.diagram
+
+showNamesTest :: TestTree
+showNamesTest = goldenDiagramTest "ShowNames" ShowNames.diagram
+
+explodeTest :: TestTree
+explodeTest = goldenDiagramTest "Explode" Explode.diagram

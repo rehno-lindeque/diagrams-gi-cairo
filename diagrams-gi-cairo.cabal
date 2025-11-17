@@ -92,7 +92,7 @@ Test-Suite golden-tests
                        Clip, RoundedRect, InfTrailTest, Issue32,
                        Inside, Inside2, Visible, PathBoundsBug,
                        BezParam, Adjust, Text2, Beside, Reflect,
-                       FillRule, StrutTest
+                       FillRule, StrutTest, PathTest, ShowNames, Explode
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,
