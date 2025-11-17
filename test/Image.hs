@@ -4,9 +4,10 @@ module Image (diagram, main) where
 
 import Diagrams.Prelude
 import Diagrams.Backend.Cairo.CmdLine
+import Diagrams.TwoD.Image
 
 daisyD :: Diagram B
-daisyD = image "test/daisy-duck.png" 400 400
+daisyD = image (uncheckedImageRef "test/daisy-duck.png" 400 400)
 
 daisy :: Diagram B
 daisy = mconcat . take 20 . iterate (rotateBy (1/15)) . alignB $ daisyD

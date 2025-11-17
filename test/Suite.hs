@@ -43,6 +43,9 @@ import qualified Test
 import qualified Bounds
 import qualified SetBounds
 import qualified BoundsTest
+import qualified Image
+import qualified ImageSize
+import qualified JpgTest
 
 main :: IO ()
 main = defaultMain tests
@@ -83,6 +86,9 @@ goldenTests = testGroup "Golden Tests"
   , boundsTest
   , setBoundsTest
   , boundsTestTest
+  , imageTest
+  , imageSizeTest
+  , jpgTestTest
   ]
 
 -- Test output directory
@@ -204,3 +210,12 @@ setBoundsTest = goldenDiagramTest "SetBounds" SetBounds.diagram
 
 boundsTestTest :: TestTree
 boundsTestTest = goldenDiagramTest "BoundsTest" BoundsTest.diagram
+
+imageTest :: TestTree
+imageTest = goldenDiagramTest "Image" Image.diagram
+
+imageSizeTest :: TestTree
+imageSizeTest = goldenDiagramTest "ImageSize" ImageSize.diagram
+
+jpgTestTest :: TestTree
+jpgTestTest = goldenDiagramTest "JpgTest" JpgTest.diagram

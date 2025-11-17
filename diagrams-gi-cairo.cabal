@@ -94,7 +94,8 @@ Test-Suite tests
                        BezParam, Adjust, Text2, Beside, Reflect,
                        FillRule, StrutTest, PathTest, ShowNames, Explode,
                        ContextStackOverflow, CmdLineTest, CatTest, Connect,
-                       Text, Test, Bounds, SetBounds, BoundsTest
+                       Text, Test, Bounds, SetBounds, BoundsTest,
+                       Image, ImageSize, JpgTest
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,
