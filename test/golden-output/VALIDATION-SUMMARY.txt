@@ -1,0 +1,99 @@
+Golden Test Validation Summary
+================================
+
+This document summarizes the validation status of all 34 golden tests.
+Each test has a corresponding .txt file describing expected visual output.
+
+TESTS WITH POTENTIAL ISSUES:
+-----------------------------
+
+1. Explode.png - BLANK IMAGE
+   Issue: Exploded path segments not rendering
+   Expected: Series of colored line segments (red horizontal, blue vertical)
+   Status: Test passes but image appears blank - possible rendering bug
+
+3. ContextStackOverflow.png - BLANK IMAGE
+   Issue: Simple horizontal line not visible
+   Expected: Single horizontal line from origin
+   Status: Test passes but image appears blank
+
+4. JpgTest.png - BLANK IMAGE (EXPECTED)
+   Issue: Cairo backend does not support JPEG format
+   Expected: Blank image - this is documented behavior
+   Status: Test passes correctly - JPEG not supported is expected
+
+
+TESTS PASSING CORRECTLY (31):
+------------------------------
+
+✓ Opacity - Translucent overlapping shapes
+✓ Shear - Grid of sheared squares
+✓ NegStrut - Two circles with negative strut spacing
+✓ AttrTest - Square with default attributes (lw 1, lc black)
+✓ Clip - Clipped red diamond
+✓ RoundedRect - Rounded rectangle with triangle overlay
+✓ InfTrailTest - Six triangles distributed diagonally
+✓ Issue32 - Spacing test with colored squares
+✓ Inside - Curved shape filled with dots (winding rule)
+✓ Inside2 - Octagon filled with dots
+✓ Visible - Coprime number grid pattern
+✓ PathBoundsBug - Curved triangular shape beside square
+✓ BezParam - Bezier curve with parameterization dots
+✓ Adjust - Curve segment adjustment test
+✓ Text2 - Alphabet in boxes
+✓ Beside - Ellipse beside square
+✓ Reflect - Reflected squares
+✓ FillRule - Self-intersecting path with EvenOdd fill
+✓ StrutTest - Two circles with strut spacing
+✓ PathTest - Spiraling sun burst pattern
+✓ ShowNames - Circles with "foo" labels
+✓ CmdLineTest - Pentagon and 17-gon
+✓ CatTest - Three rows of colored circles with different alignments
+✓ Connect - Octagon vertices with connecting lines
+✓ Text - "Yay, text!" in multiple sizes
+✓ Test - Square over circle
+✓ Bounds - Simple circle
+✓ SetBounds - Circle beside rotated square
+✓ BoundsTest - Radial envelope sampling for 18 shapes
+✓ Image - Daisy Duck rotated 20 times
+✓ ImageSize - Single Daisy Duck image
+
+
+RECOMMENDATIONS:
+----------------
+
+1. Investigate remaining blank test images:
+   - Explode: Check explodeTrail rendering implementation
+   - ContextStackOverflow: Verify line rendering or increase line width
+
+2. JpgTest is working as expected - documents JPEG limitation
+
+3. Consider regenerating golden images for the 3 problematic tests after fixes
+
+4. All other tests (31/34 = 91%) are rendering correctly
+
+RECENT FIXES:
+-------------
+
+✓ BoundsTest - Fixed by implementing proper radial envelope sampling using appEnvelope API
+  - Now correctly samples 100 directions around each shape's envelope
+  - Visualizes computed bounds with perpendicular tick marks
+  - Tests envelope calculations across various shapes and transformations
+
+✓ AttrTest - Fixed by removing explicit lw 0.002 which was too thin to see
+  - Now tests that default attributes (lw 1, lc black) are correctly applied
+  - Verifies the fix for issue #14 from original diagrams-cairo
+
+
+USAGE:
+------
+
+To validate a test image:
+1. Open the corresponding PNG file
+2. Read the .txt file with the same name
+3. Compare the image against the description
+4. Check that all visual criteria are met
+
+Example:
+  Image: test/golden-output/Opacity.png
+  Description: test/golden-output/Opacity.txt
