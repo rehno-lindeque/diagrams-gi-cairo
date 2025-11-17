@@ -48,7 +48,10 @@ main :: IO ()
 main = defaultMain tests
 
 tests :: TestTree
-tests = testGroup "Golden Tests"
+tests = goldenTests
+
+goldenTests :: TestTree
+goldenTests = testGroup "Golden Tests"
   [ opacityTest
   , shearTest
   , negStrutTest
