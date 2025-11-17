@@ -26,6 +26,11 @@ import qualified Visible
 import qualified PathBoundsBug
 import qualified BezParam
 import qualified Adjust
+import qualified Text2
+import qualified Beside
+import qualified Reflect
+import qualified FillRule
+import qualified StrutTest
 
 main :: IO ()
 main = defaultMain tests
@@ -46,6 +51,11 @@ tests = testGroup "Golden Tests"
   , pathBoundsBugTest
   , bezParamTest
   , adjustTest
+  , text2Test
+  , besideTest
+  , reflectTest
+  , fillRuleTest
+  , strutTestTest
   ]
 
 -- Test output directory
@@ -116,3 +126,18 @@ bezParamTest = goldenDiagramTest "BezParam" BezParam.diagram
 
 adjustTest :: TestTree
 adjustTest = goldenDiagramTest "Adjust" Adjust.diagram
+
+text2Test :: TestTree
+text2Test = goldenDiagramTest "Text2" Text2.diagram
+
+besideTest :: TestTree
+besideTest = goldenDiagramTest "Beside" Beside.diagram
+
+reflectTest :: TestTree
+reflectTest = goldenDiagramTest "Reflect" Reflect.diagram
+
+fillRuleTest :: TestTree
+fillRuleTest = goldenDiagramTest "FillRule" FillRule.diagram
+
+strutTestTest :: TestTree
+strutTestTest = goldenDiagramTest "StrutTest" StrutTest.diagram
