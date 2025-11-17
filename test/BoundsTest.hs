@@ -50,12 +50,17 @@ sampleBounds2D n d = case appEnvelope (getEnvelope d) :: Maybe (V2 Double -> Dou
       -- For each direction, query the envelope and place a dot
       sampleDots = [mkSampleDot v (envFunc v) | v <- directions]
 
-      -- Put a small circle at the boundary point
+      -- Create a line segment from the boundary point, perpendicular to direction
       mkSampleDot :: V2 Double -> Double -> Diagram B
       mkSampleDot v dist =
-        let V2 x y = dist *^ v  -- Calculate boundary point coordinates
-            boundaryPt = p2 (x, y)
-        in circle 0.1 # fc white # lw 0 # moveTo boundaryPt
+        let boundaryPt = p2 (x, y) where V2 x y = dist *^ v
+            perpVec = perp v ^* 0.15  -- Perpendicular line extending outward
+            -- Create a line centered at origin, then move it to boundary point
+            lineSegment = fromOffsets [perpVec] :: Trail V2 Double
+        in stroke lineSegment # lw 1 # lc white # moveTo boundaryPt
+
+      perp :: V2 Double -> V2 Double
+      perp (V2 x y) = V2 (-y) x
 
 runBoundsTest :: Diagram B -> Diagram B
 runBoundsTest = sampleBounds2D 100
