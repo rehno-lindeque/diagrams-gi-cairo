@@ -5,7 +5,7 @@ module BoundsTest (diagram, main) where
 
 import Diagrams.Prelude
 import Diagrams.Backend.Cairo.CmdLine
-import Diagrams.BoundingBox
+import Diagrams.Core.Envelope (appEnvelope)
 
 p, bez, ell :: Diagram B
 p = stroke (fromOffsets [r2 (1.0,0.0), r2 (0.0,1.0)] :: Trail V2 Double)
@@ -36,9 +36,29 @@ s3 = (strokeT $ s <> (rotateBy (1/3) s) <> (rotateBy (2/3) s))
 str :: Diagram B
 str = strokeT $ fromOffsets [r2 (1,0)]
 
--- Simplified bounds test that just shows bounding rectangles
+-- Radial envelope sampling with dots at boundary points
+-- Uses dots instead of lines since circles render correctly
+sampleBounds2D :: Int -> Diagram B -> Diagram B
+sampleBounds2D n d = case appEnvelope (getEnvelope d) :: Maybe (V2 Double -> Double) of
+  Nothing -> d  -- empty envelope, just show the diagram
+  Just envFunc -> (d # lc red) <> mconcat sampleDots
+    where
+      -- Generate n evenly-spaced direction vectors around a circle
+      angles = [fromIntegral i * 2 * pi / fromIntegral n | i <- [0..n-1]]
+      directions = [r2 (cos a, sin a) | a <- angles]
+
+      -- For each direction, query the envelope and place a dot
+      sampleDots = [mkSampleDot v (envFunc v) | v <- directions]
+
+      -- Put a small circle at the boundary point
+      mkSampleDot :: V2 Double -> Double -> Diagram B
+      mkSampleDot v dist =
+        let V2 x y = dist *^ v  -- Calculate boundary point coordinates
+            boundaryPt = p2 (x, y)
+        in circle 0.1 # fc white # lw 0 # moveTo boundaryPt
+
 runBoundsTest :: Diagram B -> Diagram B
-runBoundsTest d = d # lc red <> boundingRect d # lw 0.05 # lc blue # dashing [0.1, 0.1] 0
+runBoundsTest = sampleBounds2D 100
 
 b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18 :: Diagram B
 b1 = runBoundsTest $ square 1
@@ -67,6 +87,7 @@ diagram = vcat' (with & sep .~ 0.5)
   , hcat' (with & sep .~ 0.5) [b13, b14, b15, b16, b17, b18]
   ]
   # pad 1.1
+  # bg black
 
 main :: IO ()
 main = defaultMain diagram
