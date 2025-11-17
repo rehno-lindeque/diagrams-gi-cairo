@@ -39,6 +39,9 @@ import qualified CmdLineTest
 import qualified CatTest
 import qualified Connect
 import qualified Text
+import qualified Test
+import qualified Bounds
+import qualified SetBounds
 
 main :: IO ()
 main = defaultMain tests
@@ -72,6 +75,9 @@ tests = testGroup "Golden Tests"
   , catTestTest
   , connectTest
   , textTest
+  , testTest
+  , boundsTest
+  , setBoundsTest
   ]
 
 -- Test output directory
@@ -181,3 +187,12 @@ connectTest = goldenDiagramTest "Connect" Connect.diagram
 
 textTest :: TestTree
 textTest = goldenDiagramTest "Text" Text.diagram
+
+testTest :: TestTree
+testTest = goldenDiagramTest "Test" Test.diagram
+
+boundsTest :: TestTree
+boundsTest = goldenDiagramTest "Bounds" Bounds.diagram
+
+setBoundsTest :: TestTree
+setBoundsTest = goldenDiagramTest "SetBounds" SetBounds.diagram
