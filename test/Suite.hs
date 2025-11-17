@@ -42,6 +42,7 @@ import qualified Text
 import qualified Test
 import qualified Bounds
 import qualified SetBounds
+import qualified BoundsTest
 
 main :: IO ()
 main = defaultMain tests
@@ -78,6 +79,7 @@ tests = testGroup "Golden Tests"
   , testTest
   , boundsTest
   , setBoundsTest
+  , boundsTestTest
   ]
 
 -- Test output directory
@@ -196,3 +198,6 @@ boundsTest = goldenDiagramTest "Bounds" Bounds.diagram
 
 setBoundsTest :: TestTree
 setBoundsTest = goldenDiagramTest "SetBounds" SetBounds.diagram
+
+boundsTestTest :: TestTree
+boundsTestTest = goldenDiagramTest "BoundsTest" BoundsTest.diagram

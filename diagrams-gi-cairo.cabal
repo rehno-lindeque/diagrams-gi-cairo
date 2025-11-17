@@ -94,7 +94,7 @@ Test-Suite golden-tests
                        BezParam, Adjust, Text2, Beside, Reflect,
                        FillRule, StrutTest, PathTest, ShowNames, Explode,
                        ContextStackOverflow, CmdLineTest, CatTest, Connect,
-                       Text, Test, Bounds, SetBounds
+                       Text, Test, Bounds, SetBounds, BoundsTest
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,
