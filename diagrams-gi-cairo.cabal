@@ -93,7 +93,7 @@ Test-Suite golden-tests
                        Inside, Inside2, Visible, PathBoundsBug,
                        BezParam, Adjust, Text2, Beside, Reflect,
                        FillRule, StrutTest, PathTest, ShowNames, Explode,
-                       ContextStackOverflow, CmdLineTest
+                       ContextStackOverflow, CmdLineTest, CatTest
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,

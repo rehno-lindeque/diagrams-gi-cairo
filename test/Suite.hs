@@ -36,6 +36,7 @@ import qualified ShowNames
 import qualified Explode
 import qualified ContextStackOverflow
 import qualified CmdLineTest
+import qualified CatTest
 
 main :: IO ()
 main = defaultMain tests
@@ -66,6 +67,7 @@ tests = testGroup "Golden Tests"
   , explodeTest
   , contextStackOverflowTest
   , cmdLineTestTest
+  , catTestTest
   ]
 
 -- Test output directory
@@ -166,3 +168,6 @@ contextStackOverflowTest = goldenDiagramTest "ContextStackOverflow" ContextStack
 
 cmdLineTestTest :: TestTree
 cmdLineTestTest = goldenDiagramTest "CmdLineTest" CmdLineTest.diagram
+
+catTestTest :: TestTree
+catTestTest = goldenDiagramTest "CatTest" CatTest.diagram
