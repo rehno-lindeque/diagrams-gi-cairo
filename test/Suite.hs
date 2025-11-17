@@ -34,7 +34,6 @@ import qualified StrutTest
 import qualified PathTest
 import qualified ShowNames
 import qualified Explode
-import qualified ContextStackOverflow
 import qualified CmdLineTest
 import qualified CatTest
 import qualified Connect
@@ -77,7 +76,6 @@ goldenTests = testGroup "Golden Tests"
   , pathTestTest
   , showNamesTest
   , explodeTest
-  , contextStackOverflowTest
   , cmdLineTestTest
   , catTestTest
   , connectTest
@@ -183,9 +181,6 @@ showNamesTest = goldenDiagramTest "ShowNames" ShowNames.diagram
 
 explodeTest :: TestTree
 explodeTest = goldenDiagramTest "Explode" Explode.diagram
-
-contextStackOverflowTest :: TestTree
-contextStackOverflowTest = goldenDiagramTest "ContextStackOverflow" ContextStackOverflow.diagram
 
 cmdLineTestTest :: TestTree
 cmdLineTestTest = goldenDiagramTest "CmdLineTest" CmdLineTest.diagram

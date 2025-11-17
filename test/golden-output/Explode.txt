@@ -1,0 +1,11 @@
+Expected: Series of colored line segments (exploded trail).
+
+Visual criteria:
+- Trail made of 8 segments (down, down, right, down, right, right, right, down)
+- Each segment exploded into separate paths
+- Red segments: horizontal (x offset > 0.5)
+- Blue segments: vertical (x offset <= 0.5)
+- Line width 0.05
+- Segments should be distinctly colored
+
+KNOWN ISSUE: Golden image appears blank - may indicate rendering problem with exploded paths.

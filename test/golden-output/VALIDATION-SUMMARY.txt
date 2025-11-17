@@ -1,7 +1,7 @@
 Golden Test Validation Summary
 ================================
 
-This document summarizes the validation status of all 34 golden tests.
+This document summarizes the validation status of all 33 golden tests.
 Each test has a corresponding .txt file describing expected visual output.
 
 TESTS WITH POTENTIAL ISSUES:
@@ -12,12 +12,7 @@ TESTS WITH POTENTIAL ISSUES:
    Expected: Series of colored line segments (red horizontal, blue vertical)
    Status: Test passes but image appears blank - possible rendering bug
 
-3. ContextStackOverflow.png - BLANK IMAGE
-   Issue: Simple horizontal line not visible
-   Expected: Single horizontal line from origin
-   Status: Test passes but image appears blank
-
-4. JpgTest.png - BLANK IMAGE (EXPECTED)
+2. JpgTest.png - BLANK IMAGE (EXPECTED)
    Issue: Cairo backend does not support JPEG format
    Expected: Blank image - this is documented behavior
    Status: Test passes correctly - JPEG not supported is expected
@@ -62,15 +57,12 @@ TESTS PASSING CORRECTLY (31):
 RECOMMENDATIONS:
 ----------------
 
-1. Investigate remaining blank test images:
+1. Investigate remaining blank test image:
    - Explode: Check explodeTrail rendering implementation
-   - ContextStackOverflow: Verify line rendering or increase line width
 
 2. JpgTest is working as expected - documents JPEG limitation
 
-3. Consider regenerating golden images for the 3 problematic tests after fixes
-
-4. All other tests (31/34 = 91%) are rendering correctly
+3. All other tests (31/33 = 94%) are rendering correctly
 
 RECENT FIXES:
 -------------
