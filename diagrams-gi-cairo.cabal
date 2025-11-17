@@ -88,7 +88,10 @@ Library
 Test-Suite golden-tests
   Type:                exitcode-stdio-1.0
   Main-is:             Suite.hs
-  Other-modules:       Opacity, Shear, NegStrut, AttrTest
+  Other-modules:       Opacity, Shear, NegStrut, AttrTest,
+                       Clip, RoundedRect, InfTrailTest, Issue32,
+                       Inside, Inside2, Visible, PathBoundsBug,
+                       BezParam, Adjust
   Hs-source-dirs:      test
   Build-depends:       base,
                        diagrams-gi-cairo,
@@ -97,6 +100,8 @@ Test-Suite golden-tests
                        tasty,
                        tasty-golden,
                        filepath,
-                       directory
+                       directory,
+                       colour,
+                       containers
   Default-language:    Haskell2010
   ghc-options:         -Wall -threaded

@@ -16,6 +16,16 @@ import qualified Opacity
 import qualified Shear
 import qualified NegStrut
 import qualified AttrTest
+import qualified Clip
+import qualified RoundedRect
+import qualified InfTrailTest
+import qualified Issue32
+import qualified Inside
+import qualified Inside2
+import qualified Visible
+import qualified PathBoundsBug
+import qualified BezParam
+import qualified Adjust
 
 main :: IO ()
 main = defaultMain tests
@@ -26,6 +36,16 @@ tests = testGroup "Golden Tests"
   , shearTest
   , negStrutTest
   , attrTest
+  , clipTest
+  , roundedRectTest
+  , infTrailTest
+  , issue32Test
+  , insideTest
+  , inside2Test
+  , visibleTest
+  , pathBoundsBugTest
+  , bezParamTest
+  , adjustTest
   ]
 
 -- Test output directory
@@ -66,3 +86,33 @@ negStrutTest = goldenDiagramTest "NegStrut" NegStrut.diagram
 
 attrTest :: TestTree
 attrTest = goldenDiagramTest "AttrTest" AttrTest.diagram
+
+clipTest :: TestTree
+clipTest = goldenDiagramTest "Clip" Clip.diagram
+
+roundedRectTest :: TestTree
+roundedRectTest = goldenDiagramTest "RoundedRect" RoundedRect.diagram
+
+infTrailTest :: TestTree
+infTrailTest = goldenDiagramTest "InfTrailTest" InfTrailTest.diagram
+
+issue32Test :: TestTree
+issue32Test = goldenDiagramTest "Issue32" Issue32.diagram
+
+insideTest :: TestTree
+insideTest = goldenDiagramTest "Inside" Inside.diagram
+
+inside2Test :: TestTree
+inside2Test = goldenDiagramTest "Inside2" Inside2.diagram
+
+visibleTest :: TestTree
+visibleTest = goldenDiagramTest "Visible" Visible.diagram
+
+pathBoundsBugTest :: TestTree
+pathBoundsBugTest = goldenDiagramTest "PathBoundsBug" PathBoundsBug.diagram
+
+bezParamTest :: TestTree
+bezParamTest = goldenDiagramTest "BezParam" BezParam.diagram
+
+adjustTest :: TestTree
+adjustTest = goldenDiagramTest "Adjust" Adjust.diagram
