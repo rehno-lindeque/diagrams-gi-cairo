@@ -26,7 +26,7 @@ d2 :: Diagram B
 d2 = ps
      # map assignColor
      # map (\(p,c) -> lc c . stroke $ p)
-     # lw 0.05
+     # lw 1
      # centerXY
      # mconcat
 

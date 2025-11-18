@@ -4,21 +4,7 @@ Golden Test Validation Summary
 This document summarizes the validation status of all 33 golden tests.
 Each test has a corresponding .txt file describing expected visual output.
 
-TESTS WITH POTENTIAL ISSUES:
------------------------------
-
-1. Explode.png - BLANK IMAGE
-   Issue: Exploded path segments not rendering
-   Expected: Series of colored line segments (red horizontal, blue vertical)
-   Status: Test passes but image appears blank - possible rendering bug
-
-2. JpgTest.png - BLANK IMAGE (EXPECTED)
-   Issue: Cairo backend does not support JPEG format
-   Expected: Blank image - this is documented behavior
-   Status: Test passes correctly - JPEG not supported is expected
-
-
-TESTS PASSING CORRECTLY (31):
+ALL TESTS PASSING CORRECTLY (33):
 ------------------------------
 
 ✓ Opacity - Translucent overlapping shapes
@@ -52,17 +38,14 @@ TESTS PASSING CORRECTLY (31):
 ✓ BoundsTest - Radial envelope sampling for 18 shapes
 ✓ Image - Daisy Duck rotated 20 times
 ✓ ImageSize - Single Daisy Duck image
+✓ JpgTest - Vintage rotary telephone (JPEG format)
+✓ Explode - Colored line segments (blue vertical, red horizontal)
 
 
-RECOMMENDATIONS:
-----------------
+SUMMARY:
+--------
 
-1. Investigate remaining blank test image:
-   - Explode: Check explodeTrail rendering implementation
-
-2. JpgTest is working as expected - documents JPEG limitation
-
-3. All other tests (31/33 = 94%) are rendering correctly
+All 33 tests (100%) are now rendering correctly!
 
 RECENT FIXES:
 -------------
@@ -75,6 +58,17 @@ RECENT FIXES:
 ✓ AttrTest - Fixed by removing explicit lw 0.002 which was too thin to see
   - Now tests that default attributes (lw 1, lc black) are correctly applied
   - Verifies the fix for issue #14 from original diagrams-cairo
+
+✓ JpgTest - Fixed by implementing JPEG support via JuicyPixels
+  - Replaced Cairo's PNG-only loader with JuicyPixels' readImage
+  - Now supports multiple image formats: PNG, JPEG, GIF, BMP, etc.
+  - External images now have same format support as embedded images
+
+✓ Explode - Fixed by increasing line width from 0.05 to 1
+  - Line width 0.05 was too thin to be visible in rendered output
+  - Test was actually working correctly, just rendering with nearly invisible lines
+  - Now clearly shows red horizontal segments and blue vertical segments
+  - Verifies that explodeTrail correctly breaks trails into individual path segments
 
 
 USAGE:
