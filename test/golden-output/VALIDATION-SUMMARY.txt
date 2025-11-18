@@ -70,6 +70,12 @@ RECENT FIXES:
   - Now clearly shows red horizontal segments and blue vertical segments
   - Verifies that explodeTrail correctly breaks trails into individual path segments
 
+✓ InfTrailTest - Fixed by adding sep parameter to cat' Distrib method
+  - catMethod .~ Distrib without sep defaults to separation of 0
+  - This caused all 6 triangles to be superimposed on the same position
+  - Added "sep .~ 1" to properly distribute triangles along the diagonal path
+  - Now correctly shows 6 triangles arranged diagonally
+
 
 USAGE:
 ------
